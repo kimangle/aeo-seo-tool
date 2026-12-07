@@ -2,11 +2,11 @@
 
 One entry per version, newest first, in the form `## vX.Y.Z (YYYY-MM-DD)`. Site names, owners and workflow ids are left out; the private history is in `references/local/` when it exists.
 
-## Unreleased (2026-12-07)
+## v0.3.2 (2026-12-07)
 
 ### Added
 
-- `references/learnings.md`: the Business Profile editor is an iframe and needs coordinate clicks; og-images.mjs can time out in an agent session; a low Business Profile report needs the profile read next to Search Console; agent briefs without push. Version bump in SKILL.md waits for the user's yes (SKILL.md section 7).
+- `references/learnings.md`: the Business Profile editor is an iframe and needs coordinate clicks; og-images.mjs can time out in an agent session; a low Business Profile report needs the profile read next to Search Console; agent briefs without push.
 
 ## v0.3.1 (2026-11-23)
 

@@ -22,7 +22,7 @@ compatibility: >-
   (vercel@63.1.2) for sites deployed from the command line. Optional: the
   aeo-seo-tool in the same repository (aeo_seo_tool_v7.py) for an HTML audit.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # seo-nakyvyys
