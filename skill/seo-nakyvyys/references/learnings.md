@@ -24,6 +24,9 @@ Pitfalls from the first run (2026-11-22: four sites, three workflows, 44 agents)
 13. **`/crome` is not `/chrome`.** A typo sent the command as plain text and no Chrome tools loaded. Ask for `/chrome` exactly.
 38. **Owners cannot open previews** (2026-11-22). The client site owners have no Vercel login, so a preview link is no use to them, and the skill forbids share links and bypass. A draft article still waited for its owner's OK. The way now: the user shows the draft (screenshots or page text from Chrome, or a meeting), or decides to create a share link in their own account.
 
+44. **The Business Profile editor is an iframe** (2026-12-07). Inside the "Business information" dialog `find` sees none of the fields, `cmd+a` selects the whole page and typing goes nowhere. Click the field by coordinates from a screenshot first, check the focus ring, then select and type. A full category name ("Website designer") gave no suggestions; a short prefix ("Web") listed "Web Designer". Each save shows "Your edit is pending", about 10 minutes.
+45. **og-images.mjs timed out on every page** (2026-12-07). In an agent session the headless Chrome never drew the canvas ("kylttiä ei piirretty"), also for an older page that has an image, so the cause is the environment, not the new page. The page then uses the home page share image; leave the command for the user to run on their own machine.
+
 ## Search Console
 
 14. **The direct inspection URL gives 404.** `/search-console/inspect?resource_id=...&id=...` returned Google's 404 page. Use the search box at the top of the property.
@@ -62,3 +65,5 @@ Pitfalls from the first run (2026-11-22: four sites, three workflows, 44 agents)
 34. **Redirects with non-ASCII paths.** A path like `/meistä` needed both the `ä` and the `%C3%A4` form in `next.config.ts`. Lower-case `%c3%a4` could not be tested before the release because of the preview login; production answered 308 for the forms browsers send.
 35. **Two-hop apex redirect.** `http://example.fi/` went to `https://example.fi/` and then to www. It comes from the Vercel domain settings, not the code, and is minor.
 43. **Verdicts were from before the fix** (2026-11-22). The first template never reviewed the fixer's commits, so verdicts stayed "korjattavaa" after a fix and a blocker could sit in `not_fixed` as free text. The template now re-reviews the fixer's HEAD with every lens that had findings, asks the fixer to start leftover blockers with "ESTÄVÄ:", and returns `release_ok` with the reasons.
+46. **A low Business Profile report is not a site problem** (2026-12-07). A monthly report of 0 interactions with dozens of views came from a profile that only showed on brand searches, where people click the organic result instead. Read the profile's category, service area, photos and reviews next to Search Console before planning site work.
+47. **A background agent could be refused** (2026-12-07). The permission classifier refused an Agent call whose brief included pushing a branch. Brief agents without any push and let the main session push after the user's yes.
